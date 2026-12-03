@@ -1,0 +1,6 @@
+﻿NombreDeUsuario,Ciudad,FechaHora,Temperatura_C,Condicion_Clima,Humedad_Porcentaje,Viento_kmh
+maxi,Buenos Aires,2026-12-03 19:14:56,22.5,cielo claro,36,14.7
+maxi,New York,2026-12-03 19:15:15,12.1,cielo claro,71,20.4
+maxi,Moscu,2026-12-03 19:15:22,-0.7,nubes,84,18.0
+maxi,Buenos Aires,2026-12-03 19:19:07,22.5,cielo claro,36,14.7
+maxi,Buenos Aires,2026-12-03 19:31:54,21.8,cielo claro,38,9.3
