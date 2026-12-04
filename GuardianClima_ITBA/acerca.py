@@ -89,7 +89,9 @@ formato (máximo 4 viñetas, en español, sin introducciones). Si la IA falla
 (cuota agotada 429, modelo no disponible 404, key inválida o sin conexión)
 se informa "No se pudo generar el consejo con IA en este momento", se
 muestra un consejo básico por reglas fijas y la app sigue funcionando.
-Las API keys se leen del archivo .env y nunca están escritas en el código."""),
+Si un modelo no existe (404) o está saturado (503), la app prueba con
+modelos de respaldo. Las API keys se leen del archivo .env y nunca están
+escritas en el código."""),
 ]
 
 
@@ -106,4 +108,5 @@ def mostrar_acerca():
     print(f"Grupo: {NOMBRE_GRUPO}")
     for integrante in INTEGRANTES:
         print(f"  - {integrante}")
-    print("\nChallenge Tecnológico Integrador - ITBA")
+    print("\nExtras: interfaz gráfica opcional (python gui.py) y generar_graficos.py.")
+    print("Challenge Tecnológico Integrador - ITBA")

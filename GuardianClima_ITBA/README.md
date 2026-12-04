@@ -2,8 +2,9 @@
 
 Aplicación de consola en Python para consultar el clima, guardar un historial global de consultas, ver estadísticas de uso y recibir consejos de vestimenta generados con inteligencia artificial.
 
-**Grupo:** [Nombre del grupo]
-**Integrantes:** [Integrante 1], [Integrante 2], [Integrante 3], [Integrante 4]
+**Grupo:** Grupo 5
+
+**Integrantes:** Alan Joaquín Luna Serrano, Juan Ignacio Monteferrario, Matías Palmieri y Máximo Rebolini
 
 ---
 
@@ -43,20 +44,31 @@ Librerías usadas:
 
 ## 3. Configuración de las API keys
 
-Las keys **no están en el código** ni se entregan. Cada persona usa las suyas:
+Las keys **no están en el código** ni se entregan. Cada persona usa las suyas (no se comparten).
 
-1. Copiá el archivo de ejemplo:
-   - Windows: `copy .env.example .env`
-   - macOS / Linux: `cp .env.example .env`
-2. Abrí `.env` y reemplazá los valores:
-   ```
-   OPENWEATHER_API_KEY=tu_clave_de_openweathermap
-   GEMINI_API_KEY=tu_clave_de_gemini
-   ```
-3. Dónde conseguirlas:
-   - **OpenWeatherMap:** registrate en https://openweathermap.org/ y copiá la key de la sección "API keys" de tu perfil. Una key nueva puede tardar **hasta ~2 horas** en activarse (antes da error 401).
-   - **Google Gemini:** entrá a https://aistudio.google.com/ con una cuenta de Google y tocá "Get API key". Es gratuita, con límites de uso.
-4. (Opcional) `GEMINI_MODEL` permite cambiar el modelo sin tocar el código. Por defecto se usa `gemini-3.8-flash`; si no está disponible, la app prueba sola con `gemini-3.5-flash-lite`, `gemini-3.6-flash` y `gemini-2.5-flash`. Los nombres cambian seguido: verificá el modelo gratuito vigente en https://ai.google.dev/gemini-api/docs/models.
+**Paso 1.** Copiá el archivo de ejemplo:
+
+```bash
+# Windows
+copy .env.example .env
+
+# macOS / Linux
+cp .env.example .env
+```
+
+**Paso 2.** Abrí `.env` y reemplazá los valores (sin comillas ni espacios):
+
+```
+OPENWEATHER_API_KEY=tu_clave_de_openweathermap
+GEMINI_API_KEY=tu_clave_de_gemini
+```
+
+**Paso 3.** Dónde conseguir las keys:
+
+- **OpenWeatherMap:** registrate en https://openweathermap.org/ y copiá la key de la sección "API keys" de tu perfil. Una key nueva puede tardar **hasta ~2 horas** en activarse (antes da error 401).
+- **Google Gemini:** entrá a https://aistudio.google.com/ con una cuenta de Google y tocá "Get API key". Es gratuita, con límites de uso.
+
+**Paso 4 (opcional).** `GEMINI_MODEL` permite cambiar el modelo sin tocar el código. Por defecto se usa `gemini-3.8-flash`; si no está disponible, la app prueba sola con `gemini-3.5-flash-lite`, `gemini-3.6-flash` y `gemini-2.5-flash`. Los nombres cambian seguido: verificá el modelo gratuito vigente en https://ai.google.dev/gemini-api/docs/models.
 
 `.env` está incluido en `.gitignore` para no subirlo por accidente.
 
@@ -153,7 +165,7 @@ Para la entrega, el grupo consolida los CSV de cada integrante en un único `his
 
 ## 8. Manejo de errores
 
-La app no se cierra ante errores: ciudad inexistente (404), key inválida o sin activar (401), límite de consultas (429), sin conexión o timeout, respuesta con formato inesperado, CSV inexistente (se crea) o con filas dañadas (se ignoran), opciones de menú inválidas, falla de la IA (cuota 429, modelo 404, key inválida, SDK sin instalar) y Ctrl+C. Además, cada opción del menú corre dentro de un `try/except` general como red de seguridad.
+La app no se cierra ante errores: ciudad inexistente (404), key inválida o sin activar (401), límite de consultas (429), sin conexión o timeout, respuesta con formato inesperado, CSV inexistente (se crea) o con filas dañadas (se ignoran), opciones de menú inválidas, falla de la IA (cuota 429, modelo 404, servicio saturado 503, key inválida, SDK sin instalar) y Ctrl+C. Además, cada opción del menú corre dentro de un `try/except` general como red de seguridad.
 
 ## 9. Funciones extra
 
@@ -162,7 +174,7 @@ La app no se cierra ante errores: ciudad inexistente (404), key inválida o sin 
 - Límite de 3 intentos de login y mensaje de error genérico (no revela si existe el usuario).
 - Comparación de ciudades sin importar mayúsculas ni acentos.
 - Estadísticas adicionales y exportación del historial en formato Excel en español.
-- Modelos de IA de respaldo si el principal no está disponible.
+- Modelos de IA de respaldo si el principal no existe (404) o está saturado (503).
 - Consejo básico de respaldo cuando la IA no responde.
 - Script `generar_graficos.py` que arma el Excel con los 3 gráficos.
 - Interfaz gráfica opcional `gui.py` (Tkinter), con checklist de contraseña en vivo y consultas en segundo plano para que la ventana no se congele. No reemplaza la app de consola.

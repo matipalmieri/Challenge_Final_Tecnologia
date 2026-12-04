@@ -71,10 +71,10 @@ TIMEOUT_HTTP = 10
 # ---------------------------------------------------------------------------
 # Datos del grupo (completar antes de entregar)
 # ---------------------------------------------------------------------------
-NOMBRE_GRUPO = "[Nombre del grupo]"
+NOMBRE_GRUPO = "Grupo 5"
 INTEGRANTES = [
-    "[Integrante 1]",
-    "[Integrante 2]",
-    "[Integrante 3]",
-    "[Integrante 4]",
+    "Alan Joaquín Luna Serrano",
+    "Juan Ignacio Monteferrario",
+    "Matías Palmieri",
+    "Máximo Rebolini",
 ]

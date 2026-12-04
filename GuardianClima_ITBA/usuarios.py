@@ -170,7 +170,7 @@ def autenticar(username, password):
     """Devuelve el nombre de usuario (como fue registrado) si las
     credenciales son correctas, o None si no."""
     registro = leer_usuarios().get(username.lower())
-    if registro and secrets.compare_digest(registro[1], password):
+    if registro and secrets.compare_digest(registro[1].encode("utf-8"), password.encode("utf-8")):
         return registro[0]
     return None
 

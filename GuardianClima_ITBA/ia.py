@@ -42,6 +42,8 @@ def construir_prompt(info):
 def _tipo_de_error(error):
     """Clasifica la excepción de la API para dar un mensaje útil."""
     texto = str(error).upper()
+    if "503" in texto or "UNAVAILABLE" in texto or "OVERLOADED" in texto or "HIGH DEMAND" in texto:
+        return "saturado"
     if "429" in texto or "RESOURCE_EXHAUSTED" in texto or "QUOTA" in texto:
         return "cuota"
     if "404" in texto or "NOT_FOUND" in texto:
@@ -74,6 +76,7 @@ def obtener_consejo_ia(api_key, info):
         ui.error(f"{MENSAJE_FALLA} Detalle: {e}")
         return None
 
+    motivo_final = None
     for modelo in modelos:
         try:
             respuesta = cliente.models.generate_content(model=modelo, contents=prompt)
@@ -84,8 +87,10 @@ def obtener_consejo_ia(api_key, info):
             return None
         except Exception as e:  # noqa: BLE001
             tipo = _tipo_de_error(e)
-            if tipo == "modelo":
-                ui.aviso(f"El modelo '{modelo}' no está disponible; probando con otro...")
+            if tipo in ("modelo", "saturado"):
+                # 404 (no existe) o 503 (saturado): se prueba con el siguiente.
+                ui.aviso(f"El modelo '{modelo}' no está disponible en este momento; probando con otro...")
+                motivo_final = tipo
                 continue
             if tipo == "cuota":
                 ui.error(f"{MENSAJE_FALLA} Se agotó la cuota gratuita (error 429). "
@@ -96,9 +101,13 @@ def obtener_consejo_ia(api_key, info):
             elif tipo == "conexion":
                 ui.error(f"{MENSAJE_FALLA} No hay conexión con el servicio de IA.")
             else:
-                ui.error(f"{MENSAJE_FALLA} Detalle: {e}")
+                ui.error(f"{MENSAJE_FALLA} Detalle: {str(e)[:200]}")
             return None
 
+    if motivo_final == "saturado":
+        ui.error(f"{MENSAJE_FALLA} El servicio de IA está saturado (error 503, suele ser temporal). "
+                 "Reintentá en unos minutos.")
+        return None
     ui.error(f"{MENSAJE_FALLA} Ninguno de los modelos configurados está disponible. "
              "Revisá el modelo gratuito vigente en https://ai.google.dev/gemini-api/docs/models "
              "y cambiá GEMINI_MODEL en el .env.")
