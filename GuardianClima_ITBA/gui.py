@@ -51,7 +51,7 @@ def ejecutar_capturando(funcion, *args):
     try:
         with contextlib.redirect_stdout(salida):
             resultado = funcion(*args)
-    except Exception as e:  # noqa: BLE001 - la interfaz nunca debe cerrarse
+    except Exception as e:
         resultado = None
         salida.write(f"[ERROR] Error inesperado: {e}")
     return resultado, limpiar_mensaje(salida.getvalue())
@@ -134,7 +134,7 @@ class GuardianClimaApp(tk.Tk):
         def trabajador():
             try:
                 cola.put(tarea())
-            except Exception as e:  # noqa: BLE001
+            except Exception as e:
                 cola.put(e)
 
         def revisar():
