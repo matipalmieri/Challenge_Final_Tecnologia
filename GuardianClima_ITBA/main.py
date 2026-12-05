@@ -29,7 +29,7 @@ def ejecutar_seguro(funcion, *args):
     except (KeyboardInterrupt, EOFError):
         print()
         ui.info("Operación cancelada.")
-    except Exception as e:  # noqa: BLE001 - red de seguridad final
+    except Exception as e:
         ui.error(f"Ocurrió un error inesperado: {e}. La aplicación sigue funcionando.")
     return None
 
