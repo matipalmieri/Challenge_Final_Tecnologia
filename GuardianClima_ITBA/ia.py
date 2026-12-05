@@ -72,7 +72,7 @@ def obtener_consejo_ia(api_key, info):
 
     try:
         cliente = genai.Client(api_key=api_key)
-    except Exception as e:  # noqa: BLE001 - cualquier fallo de la IA se maneja igual
+    except Exception as e:
         ui.error(f"{MENSAJE_FALLA} Detalle: {e}")
         return None
 
@@ -85,7 +85,7 @@ def obtener_consejo_ia(api_key, info):
                 return texto
             ui.error(f"{MENSAJE_FALLA} La IA devolvió una respuesta vacía.")
             return None
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             tipo = _tipo_de_error(e)
             if tipo in ("modelo", "saturado"):
                 # 404 (no existe) o 503 (saturado): se prueba con el siguiente.
