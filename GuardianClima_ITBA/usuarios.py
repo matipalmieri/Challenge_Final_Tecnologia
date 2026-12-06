@@ -120,7 +120,7 @@ def mostrar_resultado_validacion(reglas):
         print(f"\nTu contraseña no cumple con: {nombres}.")
         print(f"Para una más segura, considerá: {consejos}.")
         print(f"Ejemplo de contraseña robusta generada al azar: {generar_contrasena_sugerida()}")
-        print("(Tip: una frase de 4 palabras con números y símbolos, como 'Mate#Lluvia7-Otoño', es fácil de recordar y difícil de adivinar.)")
+        print("(Tip: una frase de varias palabras con números y símbolos, como 'Mate#Lluvia7-Otoño', es fácil de recordar y difícil de adivinar.)")
 
 
 # ---------------------------------------------------------------------------
@@ -170,7 +170,7 @@ def autenticar(username, password):
     """Devuelve el nombre de usuario (como fue registrado) si las
     credenciales son correctas, o None si no."""
     registro = leer_usuarios().get(username.lower())
-    if registro and secrets.compare_digest(registro[1].encode("utf-8"), password.encode("utf-8")):
+    if registro and registro[1] == password:
         return registro[0]
     return None
 
