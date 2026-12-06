@@ -3,7 +3,7 @@ ui.py
 -----
 Funciones de interfaz de consola reutilizables: títulos, mensajes y
 lectura de datos validada. Centralizar esto mantiene una consola clara y
-consistente en toda la app (requisito de USABILIDAD).
+consistente en toda la app.
 """
 
 ANCHO = 64
