@@ -1,7 +1,7 @@
 """
 clima.py
 --------
-Conexión con la API de OpenWeatherMap (Anexo A) y Opción 1 del Menú
+Conexión con la API de OpenWeatherMap y Opción 1 del Menú
 Principal: consultar el clima actual y guardarlo en el historial global.
 
 Concepto de Cloud/Conectividad: la app hace una petición HTTP (GET) a un
