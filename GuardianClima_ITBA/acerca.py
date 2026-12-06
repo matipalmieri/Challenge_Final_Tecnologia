@@ -32,7 +32,7 @@ y diseño de prompts) y Cloud/Conectividad (consumo de APIs por HTTP)."""),
 
     ("CÓMO SE USA: MENÚ PRINCIPAL", """
 1. Consultar clima: ingresás una ciudad y ves temperatura, sensación
-   térmica, humedad, viento y condición. La consulta se guarda en
+   térmica, mínima y máxima, humedad, viento, presión y condición. Se guarda en
    historial_global.csv.
 2. Mi historial por ciudad: elegís una ciudad y ves tus consultas
    ordenadas por fecha y hora, con mínima, máxima y promedio.
@@ -108,5 +108,5 @@ def mostrar_acerca():
     print(f"Grupo: {NOMBRE_GRUPO}")
     for integrante in INTEGRANTES:
         print(f"  - {integrante}")
-    print("\nExtras: interfaz gráfica opcional (python gui.py) y generar_graficos.py.")
+    print("\nExtra: generar_graficos.py arma el Excel con los 3 gráficos.")
     print("Challenge Tecnológico Integrador - ITBA")
