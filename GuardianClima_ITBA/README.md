@@ -10,7 +10,7 @@ Aplicación de consola en Python para consultar el clima, guardar un historial g
 
 ## 1. Requisitos
 
-- Python 3.9 o superior (probado con Python 3.13).
+- Python 3.9 o superior (probado con Python 3.15).
 - Conexión a Internet.
 - Una API key gratuita de **OpenWeatherMap** y una de **Google Gemini** (ver sección 3).
 
@@ -37,7 +37,7 @@ Librerías usadas:
 |---|---|
 | `requests` | Peticiones HTTP a la API de OpenWeatherMap |
 | `python-dotenv` | Leer las API keys desde el archivo `.env` |
-| `google-genai` | SDK actual de Google Gemini (consejo IA). **No** usar el viejo `google-generativeai` |
+| `google-genai` | SDK actual de Google Gemini (consejo IA). `google-generativeai` |
 | `openpyxl` | Solo para el script extra `generar_graficos.py` |
 
 `csv`, `getpass`, `secrets`, `collections` y `datetime` son módulos estándar de Python (no se instalan).
@@ -79,14 +79,6 @@ GEMINI_API_KEY=tu_clave_de_gemini
 ```bash
 python main.py
 ```
-
-**Interfaz gráfica opcional (extra):**
-
-```bash
-python gui.py
-```
-
-Abre una ventana de escritorio hecha con Tkinter (viene con Python, no hay que instalar nada más). Tiene pantalla de acceso con pestañas de login y registro, un checklist de seguridad que se actualiza mientras escribís la contraseña, y pestañas para clima, historial, estadísticas, consejo IA y "Acerca de". Usa los mismos módulos y los mismos CSV que la consola. **No reemplaza a `main.py`**: la app de consola sigue siendo la versión principal que se evalúa.
 
 Los archivos `usuarios_simulados.csv` e `historial_global.csv` se crean solos (con su encabezado) la primera vez, en la misma carpeta del código.
 
@@ -144,7 +136,7 @@ Genera `graficos_guardianclima.xlsx` con una hoja de datos y los 3 gráficos: ba
 
 **B) Manual:** en Excel, *Datos > Obtener datos > Desde texto/CSV*, elegir `historial_global.csv`, origen **UTF-8**, delimitador **coma**. Si Excel toma los números como texto (pasa con la configuración regional en español), usá la copia `historial_para_excel.csv` que exporta la opción 3 (separador `;` y coma decimal).
 
-Para la entrega, el grupo consolida los CSV de cada integrante en un único `historial_global.csv` con suficientes registros (varias ciudades, varios días y horarios).
+El historial_global.csv incluido junta las consultas de los cuatro integrantes, hechas en distintos días y horarios.
 
 ## 7. Estructura del proyecto
 
@@ -182,3 +174,7 @@ La app no se cierra ante errores: ciudad inexistente (404), key inválida o sin 
 ## 10. Aviso de seguridad
 
 La gestión de usuarios es una **simulación educativa**: `usuarios_simulados.csv` guarda las contraseñas en texto plano, lo cual es **inseguro**. En una aplicación real se guarda solo un *hash* con sal, calculado con un algoritmo lento como bcrypt, scrypt o Argon2.
+
+## 11. Uso de inteligencia artificial
+
+Usamos herramientas de IA (por ejemplo, Claude y ChatGPT) como apoyo para generar y depurar parte del código y para revisar la documentación, como permite la cátedra. Nosotros probamos la app con nuestras propias keys, juntamos los datos del historial, corregimos errores que encontramos al usarla (por ejemplo, el login fallaba con contraseñas con ñ, y agregamos el manejo del error 503 de Gemini) y decidimos qué funciones dejar y cuáles sacar.
