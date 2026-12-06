@@ -8,8 +8,8 @@ historial_global.csv:
   2. Líneas: evolución de la temperatura de una ciudad en el tiempo.
   3. Torta: distribución porcentual de las condiciones climáticas.
 
-La app de consola NO dibuja gráficos (como pide el enunciado); este script
-es una herramienta aparte para preparar la entrega. También se pueden
+La app de consola NO dibuja gráficos: este script se ejecuta
+aparte para  armarlos. También se pueden
 armar los gráficos a mano en Excel o Google Sheets con el mismo CSV.
 
 Uso:
