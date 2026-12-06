@@ -2,9 +2,9 @@
 ia.py
 -----
 Opción 4 del Menú Principal: consejo de vestimenta con IA generativa
-(Google Gemini, SDK google-genai, ver Anexo B).
+(Google Gemini, SDK google-genai).
 
-Requisito clave: la app NO se rompe si la IA falla. Todos los errores
+La app NO se rompe si la IA falla. Todos los errores
 (cuota agotada 429, modelo inexistente 404, key inválida, sin conexión,
 SDK no instalado) se capturan y se informa con un mensaje claro.
 """
@@ -94,7 +94,7 @@ def obtener_consejo_ia(api_key, info):
                 continue
             if tipo == "cuota":
                 ui.error(f"{MENSAJE_FALLA} Se agotó la cuota gratuita (error 429). "
-                         "Esperá a que se renueve o usá la key de otro integrante "
+                         "Esperá a que se renueve e intenta más tarde."
                          "(crear otra key en la misma cuenta NO reinicia la cuota).")
             elif tipo == "key":
                 ui.error(f"{MENSAJE_FALLA} La API key de Gemini es inválida o no tiene permisos.")
