@@ -152,7 +152,6 @@ El historial_global.csv incluido junta las consultas de los cuatro integrantes, 
 | `ia.py` | Prompt, conexión con Gemini, manejo de errores y opción 4 |
 | `acerca.py` | Opción 5 |
 | `generar_graficos.py` | Extra: Excel con los 3 gráficos |
-| `gui.py` | Extra: interfaz gráfica de escritorio (Tkinter) |
 | `.env.example` | Ejemplo de configuración (sin keys reales) |
 
 ## 8. Manejo de errores
@@ -169,7 +168,6 @@ La app no se cierra ante errores: ciudad inexistente (404), key inválida o sin 
 - Modelos de IA de respaldo si el principal no existe (404) o está saturado (503).
 - Consejo básico de respaldo cuando la IA no responde.
 - Script `generar_graficos.py` que arma el Excel con los 3 gráficos.
-- Interfaz gráfica opcional `gui.py` (Tkinter), con checklist de contraseña en vivo y consultas en segundo plano para que la ventana no se congele. No reemplaza la app de consola.
 
 ## 10. Aviso de seguridad
 
