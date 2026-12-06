@@ -4,7 +4,7 @@ config.py
 Configuración central de GuardianClima ITBA.
 
 - Rutas de los archivos CSV (persistencia obligatoria del enunciado).
-- Lectura de las API keys desde el archivo .env (patrón del Anexo C):
+- Lectura de las API keys desde el archivo .env:
   las keys NUNCA se escriben en el código.
 - Datos del grupo para la sección "Acerca de...".
 """
@@ -58,7 +58,7 @@ OPENWEATHER_API_KEY = obtener_api_key("OPENWEATHER_API_KEY")
 GEMINI_API_KEY = obtener_api_key("GEMINI_API_KEY")
 
 # Modelo de IA. Se puede cambiar desde el .env sin tocar el código
-# (los nombres de modelos gratuitos cambian seguido, ver Anexo B).
+# (Google Gemini, SDK google-genai).
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "").strip() or "gemini-3.8-flash"
 
 # Modelos de respaldo: si el principal da 404 (no existe / no disponible en
@@ -69,7 +69,7 @@ GEMINI_MODELOS_RESPALDO = ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-
 TIMEOUT_HTTP = 10
 
 # ---------------------------------------------------------------------------
-# Datos del grupo (completar antes de entregar)
+# Datos del grupo
 # ---------------------------------------------------------------------------
 NOMBRE_GRUPO = "Grupo 5"
 INTEGRANTES = [
